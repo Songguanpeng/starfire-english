@@ -154,17 +154,24 @@ function database(){
    const tx=db.transaction('voices'),cursor=tx.objectStore('voices').openCursor()
    cursor.onsuccess=()=>{
     const cur=cursor.result
-    if(cur){custom.set(cur.key,{blob:cur.value,url:URL.createObjectURL(cur.value)});cur.continue()}
+    if(cur){
+     const value=cur.value
+     const blob=value instanceof Blob?value:new Blob([value.bytes],{type:value.mime})
+     custom.set(cur.key,{blob,url:URL.createObjectURL(blob)})
+     cur.continue()
+    }
    }
    tx.oncomplete=ok;tx.onabort=no
   }
  })
 }
-function write(k,blob){
+async function write(k,blob){
+ // Read before opening the transaction. WebKit can close idle transactions between awaits.
+ const record=blob?{bytes:await blob.arrayBuffer(),mime:blob.type}:null
  return new Promise((ok,no)=>{
   const tx=db.transaction('voices','readwrite'),table=tx.objectStore('voices')
   tx.oncomplete=ok;tx.onabort=no
-  if(blob)table.put(blob,k);else table.delete(k)
+  if(record)table.put(record,k);else table.delete(k)
  })
 }
 const selected=()=>words[+$('entry').value]
@@ -267,7 +274,7 @@ async function commit(blob){
   discard();opening=false
   refresh(w.id);entries(w.id);channel=lang;studio()
   notice(blob?'已保存在本机，可返回播放。':'已删除，恢复原有音源。')
- }catch{opening=false;notice('保存失败，请检查可用空间或换用系统浏览器。')}
+ }catch(e){opening=false;notice('保存失败，请检查可用空间或换用系统浏览器。 '+e.name)}
  finally{$('save').disabled=$('cancel').disabled=$('remove').disabled=false}
 }
 $('save').onclick=()=>commit(draft)

@@ -10,6 +10,16 @@
 | [V50](lab50/index.html) | 特效版，地址附加 `?lite` 进入轻量模式 |
 | [V05](v5.html) · [V12](v12.html) · [V30](v30.html) | 三代字母射击，保留 V1 至 V30 历史文件 |
 
+## 晴湾镇 · 真人磨耳朵
+
+[磨耳朵播放器](https://starfire-english.ingeniousraven32.chatgpt.site/listen/) · [新版单元练习](https://starfire-english.ingeniousraven32.chatgpt.site/listen/town.html) · [录音授权及来源](https://starfire-english.ingeniousraven32.chatgpt.site/listen/credits.html)
+
+从 Unit 1–5 或全部复习中选起始词，可设英语、中文各 0–10 遍，语速各 0.5–1.5 倍。默认英三遍、中三遍，间隔半秒。整组循环播到末尾会回到第一条，整组一遍从选定词播至末尾，单词循环反复播放当前词。切到后台会暂停，回来点继续重读当前遍。微信如不支持录音，使用系统浏览器或导入手机录音机录制的音频。
+
+仅使用真人录音。原始 98 条里有 63 条英语示范（hello / hi 只读 hello），33 条中文示范，29 条可以中英对照。词条有多个中文义项时，内置中文可能只读一个常用义项。缺少当前所需语言的词默认跳过。录音室可分别补录或替换中英文，试听、确认保存后自动进入符合条件的播放列表。
+
+录音保存在当前站点当前浏览器的 IndexedDB，数据库 sunnyBay.parent.audio。没有上传接口。浏览器清理缓存、隐私模式、切换设备或 App 可能导致本地数据不可用。请逐条备份重要录音。静态部署时请保留整个仓库的目录和授权文件，用 HTTPS 提供服务。
+
 ## 独立单元游戏和拼读修订版
 
 - [晴湾镇 · 98 条单元词汇](https://starfire-english.ingeniousraven32.chatgpt.site/town/)　[游戏与音频说明](town/README.md)
