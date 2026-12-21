@@ -1,5 +1,6 @@
 # 星火特训 · Starfire English
 
+[免登录游戏大厅](https://starfire-english.ingeniousraven32.chatgpt.site/) · [轻量试玩](https://starfire-english.ingeniousraven32.chatgpt.site/lab50/?lite) · [特效试玩](https://starfire-english.ingeniousraven32.chatgpt.site/lab50/) · [真人录音保留版](https://starfire-english.ingeniousraven32.chatgpt.site/voice/)
 英语游戏大厅提供单词、字母和新版本试玩。直接打开在线大厅即可在手机、平板或电脑上玩。
 
 | 入口 | 内容 |
