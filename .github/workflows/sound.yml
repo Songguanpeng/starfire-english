@@ -1,0 +1,16 @@
+name: Sunny Bay sound checks
+on:
+  push:
+    paths: ['town-sound/**','tests/town_sound.py','.github/workflows/sound.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright==1.58.0
+      - run: python3 -m playwright install --with-deps chromium webkit
+      - run: python3 tests/town_sound.py
