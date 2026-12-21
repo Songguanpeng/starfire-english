@@ -9,7 +9,7 @@ const abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',storeKey='falcon.arcade.1',voice=new Audi
 let db={best:[0,0,0],mute:false,weapon:0}
 try{Object.assign(db,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch{}
 let W,H,t=0,accent=cyan,game=-1,state='map',prior,step=0,letter,delay=0,choices=[],mistakes=0,ac
-let points,timer,boost,used,fx=[],objects=[],rays=[],trail=[],hold=false,auto=false,aim,gun,spawn,player,combo,streak,shake,active=null
+let halves=[],points,timer,boost,used,fx=[],objects=[],rays=[],trail=[],hold=false,auto=false,aim,gun,spawn,player,combo,streak,shake,active=null
 const stars=Array.from({length:74},()=>[rand(),rand(),.6+rand()*1.6])
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(db))}catch{}}
 function resize(){
@@ -43,7 +43,7 @@ $('sound').onclick=()=>{db.mute=!db.mute;save();sound()}
 $('weapon').selectedIndex=db.weapon
 $('weapon').onchange=()=>{db.weapon=$('weapon').selectedIndex;save()}
 $('group').innerHTML=['乱序字母','易混字母',...abc.match(/../g)].map(v=>'<option>'+v+'</option>').join('')
-const names=['基础射击','爆裂反馈','陨石扫射','守卫战','完整冒险','霓虹前线','霓虹前线','霓虹前线','霓虹前线']
+const names=['基础射击','爆裂反馈','陨石扫射','守卫战','完整冒险','顺序速射','五星连射','五星连射','五星连射']
 for(let i=1;i<=30;i++){
  const a=document.createElement('a')
  a.href='../v'+i+'.html';a.innerHTML=i<=9?'<i>V'+i+'</i><span>'+names[i-1]+'</span>':'V'+i+'　'+(i<16?'霓虹前线':'星火靶场')
@@ -54,7 +54,7 @@ function drawMap(){
  $('levels').innerHTML=games.map(([name,icon,tips],i)=>'<button data-game="'+i+'"><i>'+icon+'</i><span>'+name+'<small>'+tips+' · '+db.best[i]+' 分</small></span></button>').join('')
 }
 function release(){hold=auto=false;active=null}
-function screen(s){
+function showScreen(s){
  state=s;release()
  const play=s==='quiz'||s==='bonus'
  $('sky').classList.toggle('lobby',s==='map')
@@ -67,7 +67,7 @@ function screen(s){
  resize()
 }
 function panel(s,k,title,copy,action){
- screen(s);$('kicker').textContent=k;$('headline').textContent=title;$('copy').textContent=copy;$('launch').textContent=action
+ showScreen(s);$('kicker').textContent=k;$('headline').textContent=title;$('copy').textContent=copy;$('launch').textContent=action
 }
 function home(){
  voice.pause();game=-1;accent=cyan;objects=[];player=null;fx=[]
@@ -85,7 +85,7 @@ function start(){audioOn();step=mistakes=0;letter='';fx=[];round()}
 $('again').onclick=start
 $('launch').onclick=()=>{
  if(state==='map')return $('new').scrollIntoView({block:'start'})
- if(state==='paused'){audioOn();screen(prior);if(prior==='quiz'&&!delay)say();return}
+ if(state==='paused'){audioOn();showScreen(prior);if(prior==='quiz'&&!delay)say();return}
  if(state==='end')return home()
  start()
 }
@@ -99,7 +99,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 window.addEventListener('pagehide',pause)
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function round(){
- screen('quiz');delay=0
+ showScreen('quiz');delay=0
  const idx=$('group').selectedIndex
  let set=idx>1?$('group').value:idx===1?mix(['GJ','BDPQ','MN','EF','UV','IL'])[0]:abc
  const next=mix(set).find(x=>x!==letter);letter=next
@@ -140,8 +140,8 @@ function sparks(dt){
  }
 }
 function beginBonus(){
- voice.pause();timer=20;points=boost=gun=combo=streak=shake=0;used=false;spawn=0
- objects=[];fx=[];trail=[];rays=[];screen('bonus')
+ voice.pause();halves=[];timer=20;points=boost=gun=combo=streak=shake=0;used=false;spawn=0
+ objects=[];fx=[];trail=[];rays=[];showScreen('bonus')
  aim={x:W*.5,y:H*.35};player={x:W*.19,y:H*.72,vx:0,vy:0,jumps:0}
  if(game===0)for(let i=0;i<8;i++)rock(i)
  if(game===2)fruit()
@@ -237,7 +237,7 @@ function jump(){
 function runTrack(dt){
  const ground=H*.72,speed=W*(.42+(20-timer)*.004)*(boost?1.4:1)
  if(spawn<=0){
-  const wall=objects.length&&rand()<.32
+  const wall=objects.length>0&&rand()<.32
   objects.push({x:W+24,y:ground-(wall?0:rand()<.54?0:H*.17),vx:-speed,vy:0,wall,color:gold})
   spawn=wall?.91:.51
  }
@@ -251,8 +251,9 @@ function runTrack(dt){
  if(player.y>=ground){player.y=ground;player.vy=0;player.jumps=0}
  for(const p of objects){
   p.x-=speed*dt
+  if(p.wall&&!p.passed&&p.x<player.x-32){p.passed=true;reward(p)}
   if(p.x< -30){p.dead=true;continue}
-  if(Math.abs(p.x-player.x)<(boost?55:31)&&(boost||Math.abs(p.y-player.y)<(p.wall?44:40))){
+  if(!p.passed&&Math.abs(p.x-player.x)<(boost?55:31)&&(boost||Math.abs(p.y-player.y)<(p.wall?44:40))){
    p.dead=true
    if(p.wall&&!boost){combo=0;burst(p,'#ff655b','护盾挡住');tone(125,55)}
    else reward(p)
@@ -279,11 +280,21 @@ function cut(a,b){
   if(p.dead||p.y>H-65||sweep(a.x,a.y,b.x,b.y,p)>p.r+(boost?48:9))continue
   p.dead=true
   if(p.bad&&!boost){combo=0;burst(p,'#9eabc3','连击中断');tone(165,43)}
-  else{reward(p);tone(900,160,.08,.023,'triangle')}
+  else{
+   if(!calm)for(const side of [-1,1])halves.push({...p,side,life:.53,vx:side*120,vy:-100})
+   reward(p);tone(900,160,.08,.023,'triangle')}
  }
 }
 function orchard(dt){
  if(spawn<=0)fruit()
+ halves=halves.filter(h=>(h.life-=dt)>0)
+ for(const h of halves){
+  h.x+=h.vx*dt;h.vy+=dt*640;h.y+=dt*h.vy
+  c.save();c.globalAlpha=Math.min(1,h.life*4);c.translate(h.x,h.y)
+  c.rotate(h.a+h.side*(.53-h.life)*3.6)
+  c.beginPath();c.rect(h.side<0?-h.r*1.3:0,-h.r*1.3,h.r*1.3,h.r*2.6);c.clip()
+  txt(h.icon,0,0,h.r*1.8,'white');line(0,-h.r*.76,0,h.r*.76,'#fff4cc',4);c.restore()
+ }
  for(const p of objects){
   const old={x:p.x,y:p.y}
   p.vy+=H*1.32*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=dt*1.9
