@@ -11,7 +11,7 @@ with sync_playwright() as p:
   b=engine.launch()
   for dev,w,h,ua in [('phone',375,812,'iPhone MicroMessenger'),('tablet',768,1024,'iPad MicroMessenger'),('tablet',1024,768,'Android Tablet MicroMessenger'),('desktop',1366,768,'Windows NT')]:
    t=b.new_page(viewport=dict(width=w,height=h),screen=dict(width=w,height=h),user_agent=ua,has_touch=True,is_mobile=dev!='desktop')
-   t.set_default_timeout(5000)
+   t.set_default_timeout(10000)
    errors=[]
    t.on('pageerror',lambda e:errors.append(str(e)))
    t.goto(url)

@@ -6,7 +6,7 @@ window.WX = (function () {
  const size=Math.min(screen.width||innerWidth,screen.height||innerHeight)
  const pad=/iPad|Tablet|Pad\b/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)
  const mobile=/iPhone|iPod|Android|HarmonyOS|OpenHarmony|Mobile/i.test(ua)
- const auto=pad?'tablet':mobile||navigator.maxTouchPoints&&size<1000?(size>=600?'tablet':'phone'):'desktop'
+ const auto=pad?'tablet':/Windows NT|CrOS|Linux x86_64/i.test(ua)&&!mobile?'desktop':mobile||navigator.maxTouchPoints&&size<1000?(size>=600?'tablet':'phone'):'desktop'
  const layout=choice==='auto'?auto:choice
  const label={phone:'手机',tablet:'平板',desktop:'电脑'}[layout]
  const effect=q.has('lite')?'lite':q.has('full')?'full':'auto'

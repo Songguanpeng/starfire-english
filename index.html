@@ -27,10 +27,10 @@ main{padding-top:env(safe-area-inset-top);padding-bottom:calc(36px + env(safe-ar
 .wx[hidden]{display:none}.wx{margin-top:16px;background:linear-gradient(112deg,#123d45,#162b4c);padding:18px 22px;border:1px solid #337975;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .wx p{margin:3px 0;font-size:15px}.wx a{background:#86efcd;color:#112632;padding:12px 19px;font-weight:700;border-radius:12px;display:inline-block}
 .wx a+a{background:#1d3e55;color:white;border:1px solid #567889}
-@media(max-width:560px){.wx{padding:14px}.wx div:last-child{width:100%;display:flex;gap:8px}.wx a{flex:1;text-align:center;font-size:15px;padding:12px 4px}}
+@media(max-width:560px){.wx{padding:14px}.wx div:nth-child(2){width:100%;display:flex;gap:8px}.wx a{flex:1;text-align:center;font-size:15px;padding:12px 4px}}
 </style>
 <main>
-<header><strong><em>◢◢</em> 星火特训</strong><a href="https://github.com/Songguanpeng/starfire-english">GitHub 源码</a></header>
+<header><strong><em>◢◢</em> 星火特训</strong><a href="https://github.com/Songguanpeng/starfire-english">GitHub 仓库</a></header>
 <section class="hero">
 <em>三年级上册 · 轻量试玩</em>
 <h1>今天练什么？</h1>
@@ -41,6 +41,8 @@ main{padding-top:env(safe-area-inset-top);padding-bottom:calc(36px + env(safe-ar
 <section class="wx">
 <div><strong>V51 · 微信专项试玩</strong><p id="hint">自动适配设备，也可在游戏顶部切换布局。</p></div>
 <div><a href="lab51/" id="wxplay">打开试玩版</a> <a href="lab51/?lite" id="alt">轻量版</a></div>
+<button type="button" id="copylink">复制试玩链接</button>
+<input id="manual" aria-label="长按复制网址" readonly hidden style="width:100%;padding:12px;font-size:16px">
 </section>
 <div class="row"><h2>选择游戏</h2><nav aria-label="游戏类型">
 <button aria-pressed="true">全部</button><button aria-pressed="false">单词</button><button aria-pressed="false">字母</button><button aria-pressed="false">试玩</button></nav></div>
@@ -52,13 +54,28 @@ main{padding-top:env(safe-area-inset-top);padding-bottom:calc(36px + env(safe-ar
 <a class="game" href="v12.html" data-type="字母" style="--sky:#4f365f;--ink:#ffade6"><small>V12 · 经典版</small><span class="art">Jg</span><h3>霓虹前线</h3><p>在霓虹靶场里，找出指定字母。</p><b>进靶场</b></a>
 <a class="game" href="v30.html" data-type="字母" style="--sky:#175274;--ink:#7af3fe"><small>V30 · 经典版</small><span class="art">Zz</span><h3>星火特训</h3><p>挑选关卡，挑战字母射击。</p><b>选关卡</b></a>
 </section>
-<footer><span>练习记录保存在当前浏览器。返回大厅可切换版本。</span><a href="lab50/credits.html">录音来源</a><a href="Starfire-Tablet-Voice.zip" download>原版离线包</a></footer>
+<footer><span>练习记录保存在当前浏览器。返回大厅可切换版本。</span><a href="https://github.com/Songguanpeng/starfire-english/blob/main/DOUBAO.md">豆包分发说明</a><a href="lab50/credits.html">录音来源</a><a href="Starfire-Tablet-Voice.zip" download>原版离线包</a></footer>
 </main>
 <script>
 if(window.WX){
  document.getElementById('hint').textContent=(WX.wechat?'微信 · ':'')+WX.label+'布局 · 可在游戏顶部切换设备'
  document.getElementById('wxplay').textContent=WX.light?'轻量试玩':'特效试玩'
  if(WX.light){document.getElementById('alt').href='lab51/?full';document.getElementById('alt').textContent='特效版'}
+}
+const copyBtn=document.getElementById('copylink'), manual=document.getElementById('manual')
+copyBtn.onclick=async()=>{
+ const url=new URL('lab51/',location.href).href
+ try{
+  await navigator.clipboard.writeText(url)
+  copyBtn.textContent='已复制，可粘贴到微信'
+  manual.hidden=true
+ }catch{
+  manual.value=url
+  manual.hidden=false
+  manual.focus()
+  manual.select()
+  copyBtn.textContent='长按下方网址复制'
+ }
 }
 const tabs=document.querySelectorAll('nav button')
 tabs.forEach((tab,i)=>tab.onclick=()=>{
