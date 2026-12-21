@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset=utf-8>
-<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,viewport-fit=cover">
 <title>星火特训 · 英语游戏大厅</title>
+<meta name="description" content="星火特训 · 练字母、听单词、玩闯关。微信内可选手机、平板或电脑版。">
+<meta property="og:image" content="https://starfire-english.ingeniousraven32.chatgpt.site/lion.webp">
+<script src="lab51/device.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#070f22;color:#f6faff;font:17px/1.58 system-ui,"PingFang SC",sans-serif}
 main{margin:auto;width:min(1080px,92%);padding-bottom:36px}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -20,6 +23,11 @@ small{font-size:14px;color:#96f5de;font-weight:650}h3{font-size:23px;margin:17px
 a:focus-visible,button:focus-visible,.game:hover{outline:3px solid #84efdd;outline-offset:3px}.game:active,.play:active{transform:scale(.98)}
 footer{margin-top:30px;border-top:1px solid #2a3e5e;padding-top:14px;font-size:14px;color:#a8bedb}
 @media(max-width:650px){.hero img{width:21%;right:3%;top:4%}.hero{background-position:65% center}.hero p{max-width:16em}.game{min-height:180px}.row{margin-top:20px}header strong{font-size:19px}nav{width:100%}button{flex:1;padding:9px 4px}header{padding:13px 0}}
+main{padding-top:env(safe-area-inset-top);padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+.wx[hidden]{display:none}.wx{margin-top:16px;background:linear-gradient(112deg,#123d45,#162b4c);padding:18px 22px;border:1px solid #337975;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wx p{margin:3px 0;font-size:15px}.wx a{background:#86efcd;color:#112632;padding:12px 19px;font-weight:700;border-radius:12px;display:inline-block}
+.wx a+a{background:#1d3e55;color:white;border:1px solid #567889}
+@media(max-width:560px){.wx{padding:14px}.wx div:last-child{width:100%;display:flex;gap:8px}.wx a{flex:1;text-align:center;font-size:15px;padding:12px 4px}}
 </style>
 <main>
 <header><strong><em>◢◢</em> 星火特训</strong><a href="https://github.com/Songguanpeng/starfire-english">GitHub 源码</a></header>
@@ -29,6 +37,10 @@ footer{margin-top:30px;border-top:1px solid #2a3e5e;padding-top:14px;font-size:1
 <p>每个字母学两个词，听一听，再跟着读。</p>
 <a class="play" href="lab50/?lite">开始单词练习</a>
 <img src="moon.webp" alt="">
+</section>
+<section class="wx">
+<div><strong>V51 · 微信专项试玩</strong><p id="hint">自动适配设备，也可在游戏顶部切换布局。</p></div>
+<div><a href="lab51/" id="wxplay">打开试玩版</a> <a href="lab51/?lite" id="alt">轻量版</a></div>
 </section>
 <div class="row"><h2>选择游戏</h2><nav aria-label="游戏类型">
 <button aria-pressed="true">全部</button><button aria-pressed="false">单词</button><button aria-pressed="false">字母</button><button aria-pressed="false">试玩</button></nav></div>
@@ -43,10 +55,15 @@ footer{margin-top:30px;border-top:1px solid #2a3e5e;padding-top:14px;font-size:1
 <footer><span>练习记录保存在当前浏览器。返回大厅可切换版本。</span><a href="lab50/credits.html">录音来源</a><a href="Starfire-Tablet-Voice.zip" download>原版离线包</a></footer>
 </main>
 <script>
+if(window.WX){
+ document.getElementById('hint').textContent=(WX.wechat?'微信 · ':'')+WX.label+'布局 · 可在游戏顶部切换设备'
+ document.getElementById('wxplay').textContent=WX.light?'轻量试玩':'特效试玩'
+ if(WX.light){document.getElementById('alt').href='lab51/?full';document.getElementById('alt').textContent='特效版'}
+}
 const tabs=document.querySelectorAll('nav button')
 tabs.forEach((tab,i)=>tab.onclick=()=>{
  tabs.forEach(el=>el.setAttribute('aria-pressed',String(el===tab)))
- document.querySelectorAll('.game').forEach(card=>card.hidden=i>0&&!card.dataset.type.includes(tab.textContent))
+ document.querySelector('.wx').hidden=i===2;document.querySelectorAll('.game').forEach(card=>card.hidden=i>0&&!card.dataset.type.includes(tab.textContent))
 })
 </script>
 </html>
