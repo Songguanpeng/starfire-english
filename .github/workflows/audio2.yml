@@ -1,0 +1,16 @@
+name: Sunny Bay B and D checks
+on:
+  push:
+    paths: ['town-audio/**','tests/audio2.py','.github/workflows/audio2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright==1.58.0
+      - run: python3 -m playwright install --with-deps chromium webkit
+      - run: python3 tests/audio2.py

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>晴湾镇 · iPad 试音 V2</title>
+<meta name="description" content="跟着小火车逛晴湾镇，练习 5 个单元的 98 个词条。听读、辨义、拼写与手写。">
+<link rel="stylesheet" href="../town/town.css">
+<header><button id="home">🚂 晴湾镇</button><span id="stars">★ 0</span><a href="../">游戏大厅</a></header>
+<style>
+#demo{background:#d9eee6;border-radius:20px;padding:12px;margin-bottom:12px}
+#native{width:100%;max-width:450px;vertical-align:middle}
+#report{display:block;font-size:15px}
+</style>
+<section id="demo"><div class="row"><strong id="route"></strong><button class="primary" id="try">▶ 听 brother</button><button id="quiet">停止</button></div>
+<div id="system"><audio id="native" controls playsinline preload="auto"></audio> <a target="_blank" href="brother.wav">单独打开录音 ↗</a></div>
+<span id="report" role="status">试音 V2 · 可直接选关</span></section>
+<main id="app"></main>
+<footer><a href="../town/credits.html">真人录音与缺音清单</a><a href="../town/words.tsv" download>下载词表</a><a href="../phonics/">拼读专区</a></footer>
+<script src="../town/data.js"></script><script src="map.js"></script><script src="sample.js"></script><script src="player.js"></script>
+<script src="town.js"></script>
+</html>
