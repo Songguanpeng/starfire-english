@@ -1,0 +1,16 @@
+name: Bilingual listening checks
+on:
+  push:
+    paths: ['listen/**','tests/listen.py','.github/workflows/listen.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright==1.58.0
+      - run: python3 -m playwright install --with-deps chromium webkit
+      - run: python3 tests/listen.py

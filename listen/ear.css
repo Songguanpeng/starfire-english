@@ -1,0 +1,27 @@
+[hidden]{display:none!important}body{max-width:1040px;padding-top:env(safe-area-inset-top)}header{justify-content:space-between}header a:first-child{font-size:20px}header b{font-size:21px}main{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.player,.card{margin:0;padding:21px;border-radius:26px;min-width:0}
+.player{text-align:center;color:#fff;background:linear-gradient(180deg,#103e40e6,#135959fa 54%,#23585a9e),url(../town/town.svg) center bottom/auto 51% no-repeat,#21616a;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px}
+.player .row{width:100%;font-weight:600;font-size:15px;color:#b9f6e4}
+.player button:not(.gold){color:white;background:#103b3fd9;border:1px solid #80b3ae}
+#en{font-size:clamp(30px,4.6vw,46px);font-weight:850;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+#zh{font-size:24px;font-weight:650}#icon{font-size:68px;line-height:1.2}
+#status{color:#d3f5e6;min-height:26px;font-size:16px}
+.player .audio{width:100%;gap:7px;margin:10px 0}
+.player button{padding:11px 13px}
+.player .active{color:#ffdc82}
+.settings{display:grid;gap:12px}
+.two,.config{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.config{grid-template-columns:44px 1fr 1.13fr;align-items:center}
+label{display:block;font-size:15px;font-weight:600;color:#38665f;min-width:0}
+select{display:block;width:100%;padding:8px 7px;color:#153d42}
+label select{margin-top:5px}
+#coverage,.card p{font-size:15px}#defaults{font-size:14px}
+#studio,details.card{margin-top:19px}
+#studio{display:grid;gap:12px;scroll-margin-top:8px}
+#studio .audio{justify-content:flex-start;margin:0}
+#script{overflow-wrap:anywhere}#source,#notice{color:#90501f}
+.file,#backup{padding:11px 15px;cursor:pointer;border-radius:14px}#file{display:none}
+#list button{margin-top:8px;width:100%;justify-content:space-between;gap:12px;text-align:left}#list small{min-width:78px;text-align:right}
+summary{cursor:pointer;font-weight:bold}
+@media(max-width:810px){body{max-width:560px}main{display:block}.player,.card{padding:15px;border-radius:20px}.settings{margin-top:15px;gap:9px}.player{gap:4px}.player button{padding:10px 9px;font-size:16px}header{padding:4px 0}header b,header a:first-child{font-size:18px}#icon{font-size:45px}#zh{font-size:20px}#status{font-size:14px}.player .row{font-size:14px}}
+@media(max-width:365px){.player button{font-size:14px;padding:9px 6px}.player .audio{gap:4px}.config{gap:5px}}

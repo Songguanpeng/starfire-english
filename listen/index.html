@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>晴湾镇 · 磨耳朵</title>
+<meta name="description" content="三上单元词汇真人循环听，中英文遍数和语速分别设置。">
+<link rel="stylesheet" href="../town/town.css">
+<link rel="stylesheet" href="ear.css">
+<header><a href="town.html">🚂 晴湾镇</a><b>磨耳朵</b><a href="../">游戏大厅</a></header>
+<main>
+<section class="player" id="player">
+<div class="row"><span id="where">准备播放</span><span id="round">真人录音</span></div>
+<div id="icon" aria-hidden="true">🎧</div>
+<div id="en"></div><div id="zh"></div>
+<div id="status" role="status">正在整理词表…</div>
+<div class="audio">
+<button id="prev">上一词</button><button id="start" class="gold" disabled>▶ 开始磨耳朵</button><button id="next">下一词</button>
+</div>
+<button id="stop" hidden>结束播放</button>
+</section>
+<section class="card settings">
+<div class="row"><h2>怎么听</h2><button id="defaults">恢复默认</button></div>
+<div class="two"><label>选单元<select id="unit"></select></label><label>播放方式<select id="cycle"><option value="all">整组循环</option><option value="one">单词循环</option><option value="once">整组一遍</option></select></label></div>
+<label>从哪个词开始<select id="pick"></select></label>
+<div class="config">
+<b>英语</b><select id="et" aria-label="英语遍数"></select><select id="er" aria-label="英语语速"></select>
+<b>中文</b><select id="ct" aria-label="中文遍数"></select><select id="cr" aria-label="中文语速"></select>
+</div>
+<div class="two"><label>朗读顺序<select id="order"><option value="ec">先英语，后中文</option><option value="ce">先中文，后英语</option></select></label><label>每遍间隔<select id="gap"><option value="0">不加停顿</option><option value="0.5">0.5 秒</option><option value="1">1 秒</option><option value="2">2 秒</option><option value="3">3 秒</option></select></label></div>
+<p id="coverage"></p><button id="recordLink" class="primary">家长补录</button>
+</section>
+</main>
+<section id="studio" class="card">
+<h2>家长录音室</h2>
+<p>中英文分别录一次，确认保存后即可重复播放。只存本机当前浏览器，清理网站数据会丢失，可用“备份”保存到本地。</p>
+<label>本单元词条<select id="entry"></select></label>
+<div id="channels" class="audio"><button id="english">录英语</button><button id="chinese">录中文</button></div>
+<h2 id="script"></h2><p id="source"></p>
+<div class="audio"><button id="rec" class="gold">开始录音</button><label class="file primary" id="import">导入音频<input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav"></label><button id="preview">试听</button></div>
+<div id="edit" class="audio" hidden><button id="save" class="primary">确认保存</button><button id="cancel">放弃本次</button></div>
+<div id="manage" class="audio" hidden><a id="backup" class="opt" download>备份</a><button id="remove">删除家长录音</button></div>
+<p id="notice" role="status"></p>
+<button id="back">回到播放页</button>
+</section>
+<details class="card"><summary id="missing">本单元录音清单</summary><div id="list"></div></details>
+<footer><a href="credits.html">录音来源</a><a href="town.html">晴湾镇练习</a><a href="../town/">原版</a></footer>
+<script src="../town/data.js"></script><script src="clips.js"></script><script src="ear.js"></script>
+</html>
