@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星隼行动 · 挑战乐园</title>
+<meta name=description content="自己选一关。完成三个字母任务，玩扫射、跑酷或切水果，积满能量进入无敌时间。">
+<link rel=stylesheet href="game.css">
+<header><a href="../">◢◢　星火大厅</a><b>星隼行动</b><button id=sound>音效 开</button></header>
+<main>
+<section id=sky class=lobby>
+<canvas id=space aria-hidden=true></canvas>
+<div id=play hidden>
+<div class=bar><b id=goal></b><span id=count></span><button id=pause>暂停</button></div>
+<div id=quiz><h2 id=question></h2><div id=targets></div><div class=row><button id=hear>▶ 重听</button><button id=hint>提示</button></div></div>
+<div class=row id=reward hidden><button id=skip>结束挑战</button><div id=power><label id=energy></label><progress max=100 value=0 id=meter></progress></div></div>
+<div id=msg role=status></div>
+</div>
+<div id=panel>
+<b id=kicker></b><h1 id=headline></h1><p id=copy></p>
+<select hidden id=weapon aria-label="武器"><option>双管脉冲</option><option>闪电链</option><option>扇形炮</option></select><div class=row id=actions><button id=launch></button><button id=again hidden>再玩一次</button><button id=leave hidden>选关</button></div>
+</div>
+</section>
+<div id=map>
+<div class=strip><h2>经典关卡 <small>原版试玩</small></h2></div>
+<div id=archive></div>
+<details><summary>展开更多历史版本 · V10 – V30</summary><div id=older></div></details>
+<div class=strip id=new><h2>新增挑战 <span id=done></span></h2><select id=group aria-label="字母练习范围"></select></div>
+<nav id=levels aria-label="新挑战"></nav>
+<p class=tips>每次先完成 3 道字母题，再玩 20 秒。挑战中每得 10 分充一格，满 100 分自动开启 5 秒无敌，倒计时暂时停住。每局触发一次，三种玩法分别记录最高分。</p>
+</div>
+<footer><a href="../lab50/credits.html">真人字母录音来源</a><a href="../">返回游戏大厅</a></footer>
+</main>
+<script src=ships.js></script><script src=game.js></script></html>
