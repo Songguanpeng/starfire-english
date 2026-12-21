@@ -51,3 +51,9 @@ V51 图片和真人录音按需加载，必须保留 lab51/media。首次使用�
 [自由选关](https://starfire-english.ingeniousraven32.chatgpt.site/meteor/) 保留 V1–V30 原版链接。新挑战追加在后面，打开时不选中任何关。玩法分别是陨石扫射、星轨跑酷和飞果切切。每次先完成三题，接着自由玩 20 秒，积分达到 100 时自动进入 5 秒无敌时间。可以暂停或提前结束。最高分、音效开关和扫射装备仅存于当前浏览器的 falcon.arcade.1 键。
 
 部署时请保留 lab51/media 中的字母名录音、lab50/credits.html、原始录音、授权文件及历史页面。星空背景沿用 V3，战机绘制沿用 V5。新增玩法入口写在 meteor/game.js 的 games 中。后续版本从新目录发布，追加在已有入口之后。
+
+## 晴湾镇 iPad 试音版
+
+[独立试音与练习](https://starfire-english.ingeniousraven32.chatgpt.site/town-sound/) 使用同一个 brother 录音对比内置 MP3、Web Audio 解码和原版在线 MP3。播放器的“播放已结束”只说明浏览器触发了结束事件，实际有无声音需要在设备上听。顶部可切换播放方式，选择保存在当前浏览器。内置包约 5.4 MiB，供已下载录音的本地播放和诊断，原版页面保持按需加载。
+
+带 ▶ 的词卡会直接播放。没有整词示范的词保留字母名练习。播放来源和许可沿用 town/credits.html、lab50/credits.html。该版本采用独立进度键 sunnyBay.units.sound.1。
