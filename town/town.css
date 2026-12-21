@@ -1,0 +1,51 @@
+*{box-sizing:border-box}body{--sea:#135655;--ink:#193f46;--sun:#ffcf5e;color:var(--ink);background:#f5f3e7;margin:auto;width:min(94%,990px);font:17px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(30px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+header,footer,.row,.options,.audio{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{padding:14px 0}header button{background:transparent;padding:0;font-size:23px;color:var(--sea)}#stars{margin-left:auto;background:#ffe4a3;color:#724511;padding:5px 12px;border-radius:24px;font-weight:800}
+footer{margin:22px 0;justify-content:center;gap:18px;font-size:14px}
+button,a,select{touch-action:manipulation;color:inherit;font:inherit;font-weight:650;cursor:pointer;min-height:46px;border:0;border-radius:14px;display:inline-flex;justify-content:center;align-items:center;text-decoration:none;-webkit-touch-callout:none}
+button,select{background:#e6f0e9;padding:9px 15px;user-select:none;-webkit-user-select:none}
+select{max-width:100%;font-size:16px;border:1px solid #bfd9cb}
+button:active:not(:disabled){transform:translateY(2px)}button:disabled{opacity:.48;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #e67837;outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,39px);letter-spacing:.02em;line-height:1.28}
+p{color:#436664}small{font-size:14px;font-weight:600}strong{font-weight:850}
+.banner{position:relative;background:linear-gradient(#91ddea,#e4f6eb);border-radius:28px;overflow:hidden;isolation:isolate;padding:34px 4%;min-height:211px}
+.banner p{margin:7px 0 18px;color:#164c56}.banner .art{position:absolute;inset:0;z-index:-1;background:url(town.svg) right bottom/auto 100% no-repeat}
+.banner .start,.gold{background:var(--sun);color:#48350a;box-shadow:0 4px #d49630;padding:11px 20px}
+.section{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:22px 0 12px}
+.section h2{font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.stop{position:relative;overflow:hidden;display:flex;align-items:flex-start;flex-direction:column;text-align:left;background:#fffef9;border:1px solid #dbdfce;border-bottom:4px solid #d9ddcc;padding:20px;border-radius:22px}
+.stop .pin{position:absolute;right:10px;top:8px;font-size:54px;transform:rotate(7deg);filter:drop-shadow(0 4px 0 #0001)}
+.stop small,.tag{color:#27615d;font-size:14px;letter-spacing:.03em;background:var(--tone,#d4ebde);border-radius:8px;padding:3px 9px}
+.stop b{font-size:23px;line-height:1.25;margin:25px 0 2px}
+.stop .zh{font-size:16px;font-weight:500;color:#557371}
+progress{width:100%;height:9px;accent-color:#138171;margin-top:15px;border:0;background:#e8ede5;border-radius:10px;overflow:hidden}
+progress::-webkit-progress-bar{background:#e8ede5}progress::-webkit-progress-value{background:#1e9482;border-radius:10px}
+.stop:last-child{background:#164e51;color:white;border-color:#0a393c}.stop:last-child .zh{color:#e6f7eb}
+.card{background:#fffef9;border:1px solid #dedfd5;border-radius:23px;padding:22px;margin:12px 0;box-shadow:0 4px #254b410c}
+.row{justify-content:space-between}.row h2{font-size:23px}
+.options{gap:8px;margin:14px 0}.opt{background:#fffef9;border:1px solid #ccdace}.on,.primary{background:var(--sea);color:white}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:10px}
+.stack button{background:#fffef9;box-shadow:0 3px #dce0d2;justify-content:flex-start;gap:10px;text-align:left;overflow-wrap:anywhere}
+.stack .icon{font-size:30px}.stack button i{margin-left:auto;color:#11755f}
+.center{text-align:center}.audio{justify-content:center;margin:12px 0;gap:8px}
+.prompt{font-size:clamp(26px,5vw,43px);margin:8px 0;line-height:1.3;overflow-wrap:anywhere}
+.big{font-size:clamp(58px,10vw,88px);line-height:1.36}
+.target{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:20px auto;max-width:800px}
+.target button{background:#e6f4ee;min-height:86px;padding:12px;font-size:clamp(18px,3.4vw,26px);border:2px solid #a3d1bd;border-bottom-width:5px;overflow-wrap:anywhere}
+.target button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:52%}
+.target .wrong{background:#ffe7d5;border-color:#e69677;opacity:1;color:#994127}
+.target .right{background:var(--sun);border-color:#dc9f2c;opacity:1}
+.feedback{padding:12px 0 0;min-height:58px;color:#9d4625;font-weight:650}
+.feedback.ok{color:#106454}.feedback button{margin:6px}
+.tiles{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.tiles button{min-width:45px;font-size:22px;background:#d7ebfb;padding:8px 12px;box-shadow:0 3px #a5c8dc}
+#built{font-size:26px;min-height:60px;padding:8px;background:#f6f0dd;border-radius:13px;overflow-wrap:anywhere}
+#pad{width:100%;height:175px;touch-action:none;background:repeating-linear-gradient(#fffae9 0 41px,#bccfbf 41px 42px);border-radius:16px;border:1px solid #ddd7c2}
+#note{font-size:15px;color:#865224}
+.pop{position:fixed;pointer-events:none;z-index:4;color:#f2a71c;font-size:31px;animation:pop .68s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(160deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop{display:none}}
+@media(max-width:840px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.banner .art{right:-60px}.banner{padding:22px 4% 80px}.banner .art{background-size:auto 78%}}
+@media(max-width:610px){header{padding:6px 0}header button{font-size:20px}.banner{padding:18px 16px 100px}.banner p{margin:6px 0 10px;font-size:15px}.banner .art{background-size:auto 56%;right:-18px}.grid{gap:10px}.stop{padding:12px}.stop b{font-size:19px;margin-top:20px}.stop .pin{font-size:33px;right:5px;top:8px}.stop .zh{font-size:14px}.stop small{font-size:12px}.card{padding:14px}.target{gap:8px}.target button{min-height:75px;padding:7px}.audio button,.options button,select{padding:8px 11px}.options{gap:6px}.row h2{font-size:19px}.section h2{font-size:19px}.stack{grid-template-columns:repeat(2,minmax(0,1fr))}.stack button{font-size:16px;padding:8px;gap:4px;flex-wrap:wrap}.stack .icon{font-size:21px}footer{gap:10px}}

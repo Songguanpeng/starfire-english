@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 240">
+<defs>
+<g id="house" stroke="#31575d" stroke-width="3" stroke-linejoin="round"><path fill="#fff1b6" d="M0 0V-68L50-105 100-68V0Z"/><path fill="currentColor" d="M-10-69L50-117 110-69 103-60 50-98-3-60Z"/><path fill="#7ab6ce" d="M10-51h20v24H10zm60 0h20v24H70z"/><path fill="#408480" d="M40 0v-33a10 10 0 0 1 20 0V0Z"/><circle cx="50" cy="-72" r="10" fill="white"/><path d="M50-79v8l6 2" fill="none"/></g>
+<g id="tree"><path stroke="#866346" stroke-width="7" d="M0 0v-35"/><ellipse cy="-45" rx="21" ry="32" fill="#308275"/><ellipse cx="-6" cy="-49" rx="14" ry="24" fill="#55b47c"/></g>
+<g id="car"><rect y="-39" width="70" height="33" rx="6" fill="#ffc340" stroke="#235165" stroke-width="3"/><path fill="#e9fcff" d="M7-33h14v16H7zm21 0h14v16H28zm21 0h14v16H49Z"/><circle cx="14" cy="-5" r="8" fill="#284558"/><circle cx="55" cy="-5" r="8" fill="#284558"/></g>
+</defs>
+<circle cx="516" cy="49" r="32" fill="#fff0a1"/>
+<path fill="#fff" d="M101 57q-15-22 20-20c-2-27 51-28 55 0q37-5 29 20zM337 46q-10-15 11-17 10-28 34-6 23-3 27 23z"/>
+<path d="M15 240Q138 83 259 119Q360 36 481 120Q567 67 620 84V240" fill="#78c6aa"/>
+<path d="M0 240Q108 126 290 162T620 135V240" fill="#a9d97f"/>
+<use href="#tree" x="126" y="184"/><use href="#house" transform="translate(163 175) scale(.78)" color="#f5a447"/><use href="#tree" x="253" y="172"/>
+<use href="#house" transform="translate(287 164) scale(1.1)" color="#f0694a"/>
+<path d="M343 41V12l32 8-32 10" fill="#f16d51" stroke="#225662" stroke-width="3"/>
+<use href="#tree" x="435" y="179"/><use href="#house" transform="translate(470 180) scale(.8)" color="#488faa"/><use href="#tree" x="580" y="185"/>
+<path d="M0 240Q230 206 620 224" fill="none" stroke="#b19065" stroke-width="11"/><path d="M0 240Q230 206 620 224" fill="none" stroke="#ffebc7" stroke-width="6" stroke-dasharray="5 10"/>
+<use href="#car" x="225" y="218"/><use href="#car" x="302" y="218"/>
+<g stroke="#244659" stroke-width="3"><path d="M379 211v-50h44v19h43v31Z" fill="#ec6044"/><path d="M387 170h24v17h-24Z" fill="#c3f6f3"/><path d="M372 161h57m16 18v-16h12v16" fill="#163749"/><circle fill="#34526a" cx="399" cy="210" r="12"/><circle fill="#34526a" cx="450" cy="210" r="10"/></g>
+</svg>

@@ -1,7 +1,7 @@
-name: V51 regression tests
+name: English game regression tests
 on:
   push:
-    paths: ['lab51/**', 'index.html', 'tests/**', '.github/workflows/wechat.yml']
+    paths: ['lab51/**', 'index.html', 'tests/**', '.github/workflows/wechat.yml', 'town/**', 'phonics/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,4 +14,5 @@ jobs:
       - run: python3 tests/check_v51.py
       - run: pip install playwright==1.58.0
       - run: python3 -m playwright install --with-deps chromium webkit
+      - run: python3 tests/town.py
       - run: python3 tests/touch.py
