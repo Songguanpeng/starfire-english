@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>星火特训 · 英语游戏大厅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070f22;color:#f6faff;font:17px/1.58 system-ui,"PingFang SC",sans-serif}
+main{margin:auto;width:min(1080px,92%);padding-bottom:36px}header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0}header strong{font-size:22px}em{color:#7cf5dc;font-style:normal;letter-spacing:2px}a{color:inherit;text-decoration:none}header a,footer a{padding:10px 0;color:#c6daff;font-size:15px}
+.hero{background:linear-gradient(90deg,#07152afc 0%,#07152aae 45%,transparent),url(sky.jpg) center 45%/cover;border:1px solid #355788;border-radius:26px;padding:clamp(24px,5vw,58px);position:relative;isolation:isolate;overflow:hidden}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.2;margin:12px 0;letter-spacing:.025em}
+p{margin:6px 0 20px;color:#c9d9ef}.hero img{position:absolute;right:9%;top:14%;width:24%;max-height:72%;object-fit:contain;filter:drop-shadow(0 0 30px #ffc86566);z-index:-1}
+.play,button{font:inherit;font-weight:650;border-radius:14px;cursor:pointer;display:inline-block;min-height:48px;padding:12px 23px;border:0;touch-action:manipulation}
+.play{background:#ffd371;color:#352105}.row{margin:28px 0 16px}h2{margin:0;font-size:24px}nav{gap:6px}button{background:#142447;color:#d9e7ff;padding:10px 18px;font-size:16px}button[aria-pressed=true]{background:#72ecd7;color:#052031}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
+.game{position:relative;overflow:hidden;border:1px solid #30486b;border-radius:20px;background:radial-gradient(circle at 90% 5%,var(--sky,#234c68),transparent 62%),#101e38;padding:23px;min-height:208px;display:flex;flex-direction:column;align-items:flex-start}
+.game[hidden]{display:none}.game img,.art{position:absolute;width:84px;height:84px;object-fit:contain;right:17px;top:14px;filter:drop-shadow(0 8px 12px #020f2680)}
+.art{font:bold 46px/84px Arial;text-align:center;color:var(--ink,#ffe192);transform:rotate(10deg);text-shadow:0 5px #071a3c}
+small{font-size:14px;color:#96f5de;font-weight:650}h3{font-size:23px;margin:17px 0 8px}.game p{font-size:16px}.game b{color:#ffdf94;margin-top:auto}
+a:focus-visible,button:focus-visible,.game:hover{outline:3px solid #84efdd;outline-offset:3px}.game:active,.play:active{transform:scale(.98)}
+footer{margin-top:30px;border-top:1px solid #2a3e5e;padding-top:14px;font-size:14px;color:#a8bedb}
+@media(max-width:650px){.hero img{width:21%;right:3%;top:4%}.hero{background-position:65% center}.hero p{max-width:16em}.game{min-height:180px}.row{margin-top:20px}header strong{font-size:19px}nav{width:100%}button{flex:1;padding:9px 4px}header{padding:13px 0}}
+</style>
+<main>
+<header><strong><em>◢◢</em> 星火特训</strong><a href="https://github.com/Songguanpeng/starfire-english">GitHub 源码</a></header>
+<section class="hero">
+<em>三年级上册 · 轻量试玩</em>
+<h1>今天练什么？</h1>
+<p>每个字母学两个词，听一听，再跟着读。</p>
+<a class="play" href="lab50/?lite">开始单词练习</a>
+<img src="moon.webp" alt="">
+</section>
+<div class="row"><h2>选择游戏</h2><nav aria-label="游戏类型">
+<button aria-pressed="true">全部</button><button aria-pressed="false">单词</button><button aria-pressed="false">字母</button><button aria-pressed="false">试玩</button></nav></div>
+<section class="grid">
+<a class="game" href="voice/" data-type="单词"><small>V45 · 保留版</small><img src="fox.webp" alt=""><h3>真人单词卡</h3><p>听原速、慢读，跟着字母逐个拼。</p><b>打开原版</b></a>
+<a class="game" href="lab50/?lite" data-type="单词 试玩" style="--sky:#185858"><small>V50 · 轻量试玩</small><img src="rocket.webp" alt=""><h3>安静练单词</h3><p>保留真人发音，关掉背景音乐和动画。</p><b>平板轻量版</b></a>
+<a class="game" href="lab50/" data-type="单词 试玩" style="--sky:#544078"><small>V50 · 特效试玩</small><img src="lion.webp" alt=""><h3>太空单词战</h3><p>换上喜欢的装备，听单词，击中目标。</p><b>开启特效</b></a>
+<a class="game" href="v5.html" data-type="字母" style="--sky:#624231"><small>V05 · 经典版</small><span class="art">Aa</span><h3>星隼行动</h3><p>从字母开始，瞄准后再开火。</p><b>练字母</b></a>
+<a class="game" href="v12.html" data-type="字母" style="--sky:#4f365f;--ink:#ffade6"><small>V12 · 经典版</small><span class="art">Jg</span><h3>霓虹前线</h3><p>在霓虹靶场里，找出指定字母。</p><b>进靶场</b></a>
+<a class="game" href="v30.html" data-type="字母" style="--sky:#175274;--ink:#7af3fe"><small>V30 · 经典版</small><span class="art">Zz</span><h3>星火特训</h3><p>挑选关卡，挑战字母射击。</p><b>选关卡</b></a>
+</section>
+<footer><span>练习记录保存在当前浏览器。返回大厅可切换版本。</span><a href="lab50/credits.html">录音来源</a><a href="Starfire-Tablet-Voice.zip" download>原版离线包</a></footer>
+</main>
+<script>
+const tabs=document.querySelectorAll('nav button')
+tabs.forEach((tab,i)=>tab.onclick=()=>{
+ tabs.forEach(el=>el.setAttribute('aria-pressed',String(el===tab)))
+ document.querySelectorAll('.game').forEach(card=>card.hidden=i>0&&!card.dataset.type.includes(tab.textContent))
+})
+</script>
+</html>

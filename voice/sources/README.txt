@@ -1,0 +1,1 @@
+To reproduce the voice edits from the included originals, use Python 3 with numpy and FFmpeg with librubberband and libmp3lame. From sources/native, run python prepare.py. The script is licensed GPL-3.0-or-later. See credits.html for individual voice licenses.
