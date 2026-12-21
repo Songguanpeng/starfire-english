@@ -10,13 +10,21 @@
 | [V50](lab50/index.html) | 特效版，地址附加 `?lite` 进入轻量模式 |
 | [V05](v5.html) · [V12](v12.html) · [V30](v30.html) | 三代字母射击，保留 V1 至 V30 历史文件 |
 
+## 微信专项试玩 V51
+
+[适配当前设备](https://starfire-english.ingeniousraven32.chatgpt.site/lab51/) · [豆包分发说明](DOUBAO.md) · [固定版本源码](https://github.com/Songguanpeng/starfire-english/tree/wechat-v51)
+
+微信、节省流量和部分低性能设备默认使用轻量版。布局由屏幕尺寸、触控能力和浏览器标识推断，可在页首手动改选。手机竖屏双列最多四靶，平板最多五靶和加高手写区，电脑支持数字键 1–5 射击。V51 只在当前设备的同一浏览器内共享进度，和 V45、V50 分开。历史版由 releases.sha256 校验。
+
+V51 图片和真人录音按需加载，必须保留 lab51/media。首次使用请联网。开发时可运行 `python3 tests/check_v51.py` 检查素材与原件一致，GitHub Actions 会运行 Chromium 和 WebKit 模拟测试。模拟测试不代表微信真机认证。
+
 ## 本地运行
 
 在仓库根目录执行 `python3 -m http.server 8080`，浏览器打开 http://localhost:8080/ 。无需安装前端依赖。原始平板离线包保留在 Starfire-Tablet-Voice.zip。麦克风功能需要浏览器允许录音和安全上下文。练习数据使用浏览器本地存储，清除网站数据会清除进度。早期字母游戏同系列可能共用进度。
 
 ## 版本维护
 
-完整页面包含可编辑的 HTML、CSS、JavaScript 和内嵌素材。历史快照由 SHA-256 清单校验。新功能从指定版本复制到新的目录，在独立分支开发，使用新的存储键，不改旧目录。在大厅增加试玩入口，验收后再更新推荐链接。详见 AGENTS.md。
+历史页面包含可编辑的 HTML、CSS、JavaScript 和内嵌素材。历史快照由 SHA-256 清单校验。新功能从指定版本复制到新的目录，在独立分支开发，使用新的存储键，不改旧目录。在大厅增加试玩入口，验收后再更新推荐链接。详见 AGENTS.md。
 
 ## 授权
 
