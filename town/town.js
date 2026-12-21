@@ -38,7 +38,7 @@ function home(){
  app.innerHTML='<div class="banner"><div class="art"></div><h1>晴湾镇 · 单元英语</h1><p>三年级上册　5 个单元 · 98 个词条</p>'+btn((Object.keys(db.seen).length?'继续':'出发')+' · Unit '+db.last,'unit',db.last,'start')+'</div><div class="section"><h2>选一站，开始练习</h2>'+btn('错词本 · '+Object.keys(db.wrong).length,'errors')+'</div><section class="grid">'+units.map(([en,cn,ico,color],i)=>{
  let group=pool(i+1),n=group.filter(x=>db.done[x.id]).length
  return btn('<small style="--tone:'+color+'">UNIT '+(i+1)+'</small><span class="pin">'+ico+'</span><b>'+en+'</b><span class="zh">'+cn+' · 已练 '+n+'/'+group.length+'</span><progress max="'+group.length+'" value="'+n+'"></progress>','unit',i+1,'stop')
- }).join('')+'</section><p id="notice" class="center"></p>'
+ }).join('')+'</section><p id="notice" class="center" role="status"></p>'
  goTop()
 }
 function select(id,pairs,value){return '<select id="'+id+'" aria-label="'+({topic:'词类',level:'难度',kind:'选项类型'})[id]+'">'+pairs.map(([v,s])=>'<option value="'+v+'" '+(v==value?'selected':'')+'>'+s+'</option>').join('')+'</select>'}
@@ -152,7 +152,7 @@ app.onclick=e=>{
  switch(a){
  case 'home':home();break
  case 'unit':unit=n;cat='';review=false;db.last=unit;save();menu();goTop();break
- case 'errors':if(!Object.keys(db.wrong).length){$('notice').textContent='还没有错词。';break}review=true;unit=6;cat='';menu();goTop();break
+ case 'errors':if(!Object.keys(db.wrong).length){b.textContent='还没有错词';break}review=true;unit=6;cat='';menu();goTop();break
  case 'card':start(0,n);break
  case 'mode':start(n);break
  case 'menu':menu();goTop();break

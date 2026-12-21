@@ -10,6 +10,12 @@
 | [V50](lab50/index.html) | 特效版，地址附加 `?lite` 进入轻量模式 |
 | [V05](v5.html) · [V12](v12.html) · [V30](v30.html) | 三代字母射击，保留 V1 至 V30 历史文件 |
 
+## 独立单元游戏和拼读修订版
+
+- [晴湾镇 · 98 条单元词汇](https://starfire-english.ingeniousraven32.chatgpt.site/town/)　[游戏与音频说明](town/README.md)
+- [字母拼读修订版](https://starfire-english.ingeniousraven32.chatgpt.site/phonics/)　[修订 CSV](phonics/words.csv)　Ww 为 window、watch，Xx 为 X-ray、box。原版仍可访问。
+- [单元原词表](town/words.tsv)　[缺音与署名清单](https://starfire-english.ingeniousraven32.chatgpt.site/town/credits.html)
+
 ## 微信专项试玩 V51
 
 [适配当前设备](https://starfire-english.ingeniousraven32.chatgpt.site/lab51/) · [豆包分发说明](DOUBAO.md) · [固定版本源码](https://github.com/Songguanpeng/starfire-english/tree/wechat-v51)

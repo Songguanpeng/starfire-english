@@ -33,7 +33,7 @@ with sync_playwright() as p:
      if not t.evaluate('locked'):tap('answer',t.evaluate('w.id'))
      assert t.evaluate('locked')
     elif m==4:
-     for c in t.evaluate('w.v'):t.locator('.tiles button:enabled').filter(has_text=c).first.tap()
+     for c in t.evaluate("w.v.includes(' ')?w.v.split(' '):[...w.v]"):t.locator('.tiles button:enabled').filter(has_text=c).first.tap()
      tap('check');assert t.evaluate('locked')
     elif m==5:tap('self')
     else:t.tap('#pad');tap('show');tap('self')
